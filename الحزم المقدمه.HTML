@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>الحزم المقدمة - Loving Homes</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; }
+        .controls { text-align: center; margin: 15px 0; }
+        .controls button { margin: 3px; padding: 8px 12px; cursor: pointer; }
+        .content { width: 90%; margin: auto; text-align: justify; }
+        h2 { text-align: center; margin-top: 20px; }
+        table { width: 90%; margin: 20px auto; border-collapse: collapse; }
+        th, td { border: 2px solid #666; padding: 8px; text-align: center; }
+        th { background-color: #ddd; }
+        .img-row { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin: 15px 0; }
+        .img-row img { width: 200px; max-width: 100%; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+<header>
+  <a href="index.html">
+    <img src="image/الشعار.png" alt="شعار المدونة">
+  </a>
+  <h1>Loving Homes</h1>
+</header>
+
+<nav>
+  <a href="index.html">الرئيسية</a><br>
+  <a href="الغرف والمرافق الداخليه.html">الغرف والمرافق</a><br>
+  <a href="صاله الحلاقه المنتجع.html">صالة الحلاقة</a><br>
+  <a href="الخدمات البطريه والتواصل.html">الخدمات البيطرية</a><br>
+  <a href="المراعي والانشطه التاريخيه.html">المراعي والأنشطة</a><br>
+  <a href="الحزم المقدمه.html">الحزم المقدمة</a><br>
+  <a href="الحزم المخصصه.html">الحزم المخصصة</a><br>
+  <a href="الاتصال والمساعدة.html">الاتصال والمساعدة</a><br>
+</nav>
+
+<div class="controls">
+    <button onclick="changeTextSize(2)">تكبير 200%</button>
+    <button onclick="changeTextSize(1.5)">تكبير 150%</button>
+    <button onclick="changeTextSize(1)">100%</button>
+    <button onclick="readText()">قراءة النص</button>
+    <button onclick="stopReading()">إيقاف القراءة</button>
+</div>
+
+<div class="content">
+    <h2 id="bioText">الحزم المقدمة للحيوانات الأليفة</h2>
+    <p>
+        نقدم مجموعة من الحزم المميزة لتلبية احتياجات الحيوان الأليف، تشمل التمارين، الراحة، والأنشطة الترفيهية. كل حزمة مصممة لتوفير الراحة، الصحة، والمتعة للحيوان، مع تحديثات يومية وصور لجميع النشاطات.
+    </p>
+
+    <h3>الحزم المميزة:</h3>
+    <ul>
+        <li>المشي أربع مرات يومياً</li>
+        <li>مساحة عشب خاصة للحيوان</li>
+        <li>تحديثات الصور اليومية للنشاطات</li>
+        <li>مكافآت للحيوانات المشاركة</li>
+    </ul>
+
+    <h3>الحزمة الكلاسيكية:</h3>
+    <ul>
+        <li>المشي 3 مرات يومياً</li>
+        <li>ممارسة ثلاث أنشطة يومياً</li>
+        <li>حظيرة لعب داخلية</li>
+        <li>منطقة استرخاء للحيوان</li>
+        <li>جلسة حلاقة وتنظيف أسبوعية</li>
+    </ul>
+
+    <h3>الحزمة اليوم:</h3>
+    <ul>
+        <li>المشي مرتين</li>
+        <li>منطقة لعب خارجية</li>
+        <li>مسار الرشاقة</li>
+        <li>حفر حفرة في الرمل</li>
+    </ul>
+
+    <div class="img-row">
+        <img src="image/صحه الحيوان.jpg" alt="نشاط الحيوانات">
+        <img src="image/بيسو.webp" alt="مسار الرشاقة">
+    </div>
+</div>
+
+<footer>
+  &copy; 2026 Loving Homes - جميع الحقوق محفوظة
+    <section class="social">
+        تابعونا على:
+        <a href="https://www.instagram.com" target="_blank">إنستغرام</a> |
+        <a href="https://www.twitter.com" target="_blank">تويتر</a> |
+        <a href="https://www.facebook.com" target="_blank">فيسبوك</a>
+    </section>
+</footer>
+
+<script>
+function showAlert() {
+    alert('اهلا وسهلا بكم في موقع Loving Homes!');
+}
+
+/* ✅ التكبير لكل الصفحة */
+function changeTextSize(factor) {
+    document.body.style.fontSize = factor + "em";
+}
+
+/* (اختياري) تكبير عند الضغط */
+function toggleTextSize(element){
+    if(element.style.fontSize === "1.5em"){
+        element.style.fontSize = "1em";
+    } else {
+        element.style.fontSize = "1.5em";
+    }
+}
+
+let speech;
+
+/* ✅ قراءة كل الصفحة */
+function readText() {
+    let text = document.body.innerText; // بدل bioText
+    speech = new SpeechSynthesisUtterance(text);
+    speech.lang = "ar-SA";
+    window.speechSynthesis.speak(speech);
+}
+
+function stopReading() {
+    window.speechSynthesis.cancel();
+}
+</script>
+</body>
+</html>

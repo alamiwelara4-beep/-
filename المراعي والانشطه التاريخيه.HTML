@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>المراعي الخارجية الآمنة - Loving Homes</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .img-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .img-row div {
+            width: 250px;
+            text-align: center;
+        }
+        .img-row img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        .img-row p {
+            margin-top: 5px;
+            font-weight: bold;
+        }
+        .controls {
+            text-align: center;
+            margin: 15px 0;
+        }
+        .controls button {
+            margin: 3px;
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+        .content {
+            width: 90%;
+            margin: auto;
+            text-align: justify;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <a href="index.html">
+        <img src="image/الشعار.png" alt="شعار المدونة">
+    </a>
+    <h1>Loving Homes</h1>
+</header>
+<nav>
+  <a href="index.html">الرئيسية</a><br>
+  <a href="الغرف والمرافق الداخليه.html">الغرف والمرافق</a><br>
+  <a href="صاله الحلاقه المنتجع.html">صالة الحلاقة</a><br>
+  <a href="الخدمات البطريه والتواصل.html">الخدمات البيطرية</a><br>
+  <a href="المراعي والانشطه التاريخيه.html">المراعي والأنشطة</a><br>
+  <a href="الحزم المقدمه.html">الحزم المقدمة</a><br>
+  <a href="الحزم المخصصه.html">الحزم المخصصة</a><br>
+  <a href="الاتصال والمساعدة.html">الاتصال والمساعدة</a><br>
+</nav>
+<div class="controls">
+    <button onclick="changeTextSize(2)">تكبير 200%</button>
+    <button onclick="changeTextSize(1.5)">تكبير 150%</button>
+    <button onclick="changeTextSize(1)">100%</button>
+    <button onclick="readText()">قراءة النص</button>
+    <button onclick="stopReading()">إيقاف القراءة</button>
+</div>
+<div class="img-row">
+    <div>
+        <img src="image/مراعي كلب.jpeg" alt="مراعي آمنة">
+        <p>مساحات خضراء واسعة للعب والاسترخاء</p>
+    </div>
+    <div>
+        <img src="image/مراعي للكلاب.jpeg" alt="تمشية آمنة">
+        <p>مسارات تمشية آمنة للكلاب تحت إشراف مدربين</p>
+    </div>
+</div>
+<div class="content">
+    <h2 id="bioText">المراعي الخارجية الآمنة</h2>
+    <p>
+        نوفر مساحات آمنة ومفتوحة للكلاب للعب، الركض، والاسترخاء. تم تصميم المراعي بحيث تكون محمية وتحت إشراف دائم، لضمان سلامة الحيوانات الأليفة وتقديم تجربة ممتعة وصحية لهم. يمكن للكلاب الاستمتاع بالهواء الطلق، ممارسة نشاط بدني آمن، والتواصل الاجتماعي مع كلاب أخرى بطريقة منظمة.
+    </p>
+</div>
+<div class="video-section" style="text-align:center; margin-top:20px;">
+    <video controls width="600">
+        <source src="video/مرعى للكلاب.mp4" type="video/mp4">
+    </video>
+</div>
+<footer>
+  &copy; 2026 Loving Homes - جميع الحقوق محفوظة
+    <section class="social">
+        تابعونا على:
+        <a href="https://www.instagram.com" target="_blank">إنستغرام</a> |
+        <a href="https://www.twitter.com" target="_blank">تويتر</a> |
+        <a href="https://www.facebook.com" target="_blank">فيسبوك</a>
+    </section>
+</footer>
+<script>
+function showAlert() {
+    alert('اهلا وسهلا بكم في موقع Loving Homes!');
+}
+
+/* ✅ التكبير لكل الصفحة */
+function changeTextSize(factor) {
+    document.body.style.fontSize = factor + "em";
+}
+
+/* (اختياري) تكبير عند الضغط */
+function toggleTextSize(element){
+    if(element.style.fontSize === "1.5em"){
+        element.style.fontSize = "1em";
+    } else {
+        element.style.fontSize = "1.5em";
+    }
+}
+
+let speech;
+
+/* ✅ قراءة كل الصفحة */
+function readText() {
+    let text = document.body.innerText; // بدل bioText
+    speech = new SpeechSynthesisUtterance(text);
+    speech.lang = "ar-SA";
+    window.speechSynthesis.speak(speech);
+}
+
+function stopReading() {
+    window.speechSynthesis.cancel();
+}
+</script>
+</body>
+</html>

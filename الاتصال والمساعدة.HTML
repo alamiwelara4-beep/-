@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>اتصل بنا - Loving Homes</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      font-family: Arial, sans-serif;
+      background: url("bg.jpg") no-repeat center center fixed;
+      background-size: cover;
+      color: #333;
+    }
+
+    header {
+      background-color: rgba(68, 68, 68, 0.9);
+      color: white;
+      padding: 10px;
+      text-align: center;
+    }
+
+    header img {
+      width: 100px;
+      cursor: pointer;
+    }
+
+    nav {
+      background-color: rgba(102, 102, 102, 0.9);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    nav a {
+      color: white;
+      padding: 10px 15px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      background-color: #555;
+    }
+
+    .content {
+      padding: 30px;
+      background-color: rgba(255, 255, 255, 0.9);
+      margin: 40px auto;
+      border-radius: 15px;
+      max-width: 700px;
+      text-align: center;
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    }
+
+    .content h2 {
+      font-size: 28px;
+      color: #444;
+      margin-bottom: 20px;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+      font-family: inherit;
+      transition: border-color 0.3s;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: #444;
+      outline: none;
+    }
+
+    .contact-form button {
+      background-color: #444;
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 17px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .contact-form button:hover {
+      background-color: #666;
+    }
+
+    .note {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #555;
+    }
+
+    footer {
+      background-color: rgba(68, 68, 68, 0.95);
+      color: white;
+      text-align: center;
+      font-size: 14px;
+      padding: 15px 10px;
+      margin-top: 30px;
+    }
+
+    .social a {
+      color: white;
+      text-decoration: none;
+      margin: 0 10px;
+      font-size: 18px;
+      transition: 0.3s;
+    }
+
+    .social a:hover {
+      color: #ffd700;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <a href="index.html">
+    <img src="image/الشعار.png" alt="شعار المدونة">
+  </a>
+  <h1>Loving Homes</h1>
+</header>
+
+<nav>
+  <a href="index.html">الرئيسية</a><br>
+  <a href="الغرف والمرافق الداخليه.html">الغرف والمرافق</a><br>
+  <a href="صاله الحلاقه المنتجع.html">صالة الحلاقة</a><br>
+  <a href="الخدمات البطريه والتواصل.html">الخدمات البيطرية</a><br>
+  <a href="المراعي والانشطه التاريخيه.html">المراعي والأنشطة</a><br>
+  <a href="الحزم المقدمه.html">الحزم المقدمة</a><br>
+  <a href="الحزم المخصصه.html">الحزم المخصصة</a><br>
+  <a href="الاتصال والمساعدة.html">الاتصال والمساعدة</a><br>
+</nav>
+
+  <div class="content">
+    <h2>اتصل بنا</h2>
+    <p>هل لديك سؤال أو اقتراح لا تتردد في مراسلتنا عبر النموذج التالي:</p>
+
+    <form action="#" method="post" class="contact-form">
+      <input type="text" name="name" placeholder="الاسم الكامل" required>
+      <input type="email" name="email" placeholder="البريد الإلكتروني" required>
+      <textarea name="message" rows="5" placeholder="رسالتك..." required></textarea>
+      <button type="submit">إرسال</button>
+    </form>
+
+    <p class="note">باي وقت يمكنك التواصل معنا عبر البريد الالكتروني </p>
+  </div>
+<script>
+function showAlert() {
+    alert('اهلا وسهلا بكم في موقع Loving Homes!');
+}
+
+/* ✅ التكبير لكل الصفحة */
+function changeTextSize(factor) {
+    document.body.style.fontSize = factor + "em";
+}
+
+/* (اختياري) تكبير عند الضغط */
+function toggleTextSize(element){
+    if(element.style.fontSize === "1.5em"){
+        element.style.fontSize = "1em";
+    } else {
+        element.style.fontSize = "1.5em";
+    }
+}
+
+let speech;
+
+/* ✅ قراءة كل الصفحة */
+function readText() {
+    let text = document.body.innerText; // بدل bioText
+    speech = new SpeechSynthesisUtterance(text);
+    speech.lang = "ar-SA";
+    window.speechSynthesis.speak(speech);
+}
+
+function stopReading() {
+    window.speechSynthesis.cancel();
+}
+</script>
+  <footer>
+    <p>  &copy; 2026 Loving Homes - جميع الحقوق محفوظة</p>
+    <div class="social">
+      <a href="https://www.facebook.com">فيسبوك</a> |
+      <a href="https://www.twitter.com">تويتر</a> |
+      <a href="https://www.instagram.com">إنستغرام</a>
+    </div>
+  </footer>
+
+</body>
+</html>

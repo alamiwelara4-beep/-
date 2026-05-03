@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>Loving Homes - فندق الكلاب</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body onload="showAlert()">
+
+<header>
+  <a href="index.html">
+    <img src="image/الشعار.png" alt="شعار Loving Homes">
+  </a>
+  <h1>Loving Homes</h1>
+</header>
+
+<nav>
+  <a href="index.html">الرئيسية</a><br>
+  <a href="الغرف والمرافق الداخليه.html">الغرف والمرافق</a><br>
+  <a href="صاله الحلاقه المنتجع.html">صالة الحلاقة</a><br>
+  <a href="الخدمات البطريه والتواصل .html">الخدمات البيطرية</a><br>
+  <a href="المراعي والانشطه التاريخيه.html">المراعي والأنشطة</a><br>
+  <a href="الحزم المقدمه .html">الحزم المقدمة</a><br>
+  <a href="الحزم المخصصه .html">الحزم المخصصة</a><br>
+  <a href="الاتصال والمساعدة .html">الاتصال والمساعدة</a><br>
+</nav>
+
+<div class="controls">
+    <button onclick="readText()">قراءة النص</button>
+    <button onclick="stopReading()">إيقاف القراءة</button>
+</div>
+
+<div class="zoom">
+    <button onclick="changeTextSize(2)">تكبير 200%</button>
+    <button onclick="changeTextSize(1.5)">تكبير 150%</button>
+    <button onclick="changeTextSize(1)">100%</button>
+</div>
+
+
+<img src="image/000000.jpeg" alt="كلب سعيد" class="fadi-img">
+
+<div class="content">
+    <h2 class="big-on-click" onclick="toggleTextSize(this)">من نحن في Loving Homes؟</h2>
+    <p id="bioText" class="big-on-click" onclick="toggleTextSize(this)">
+        Loving Homes هو فندق وكلاب يقدم رعاية مميزة للكلاب من حيث الإقامة، التغذية، والنشاطات الترفيهية اليومية. 
+        فريقنا متخصص في راحة وسعادة كلبك، مع مراعاة احتياجاته الفردية والتواصل المستمر مع مالكيه. 
+        نحن نؤمن بأن كل كلب يستحق بيئة آمنة ومليئة بالحب والنشاط.
+    </p>
+</div>
+
+<div>
+    <video controls class="small-video">
+        <source src="video/فيديو للكلب الاليف.mp4" type="video/mp4">
+    </video>
+</div>
+
+<footer>
+    &copy; 2026 Loving Homes - جميع الحقوق محفوظة
+    <section class="social">
+        تابعونا على:
+        <a href="https://www.instagram.com" target="_blank">إنستغرام</a> |
+        <a href="https://www.twitter.com" target="_blank">تويتر</a> |
+        <a href="https://www.facebook.com" target="_blank">فيسبوك</a>
+    </section>
+</footer>
+
+<script>
+function showAlert() {
+    alert('اهلا وسهلا بكم في موقع Loving Homes!');
+}
+
+/* ✅ التكبير لكل الصفحة */
+function changeTextSize(factor) {
+    document.body.style.fontSize = factor + "em";
+}
+
+/* (اختياري) تكبير عند الضغط */
+function toggleTextSize(element){
+    if(element.style.fontSize === "1.5em"){
+        element.style.fontSize = "1em";
+    } else {
+        element.style.fontSize = "1.5em";
+    }
+}
+
+let speech;
+
+/* ✅ قراءة كل الصفحة */
+function readText() {
+    let text = document.body.innerText; // بدل bioText
+    speech = new SpeechSynthesisUtterance(text);
+    speech.lang = "ar-SA";
+    window.speechSynthesis.speak(speech);
+}
+
+function stopReading() {
+    window.speechSynthesis.cancel();
+}
+</script>
+</body>
+</html>

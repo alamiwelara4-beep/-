@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>الغرف والمرافق الداخلية - Loving Homes</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .rooms {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .room {
+      border: 2px solid #aaa;
+      padding: 15px;
+      width: 250px;
+      text-align: center;
+      background-color: #f9f9f9;
+      border-radius: 10px;
+    }
+    .room img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      margin-bottom: 10px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <a href="index.html">
+    <img src="image/الشعار.png" alt="شعار Loving Homes">
+  </a>
+  <h1>Loving Homes</h1>
+</header>
+
+<nav>
+  <a href="index.html">الرئيسية</a><br>
+  <a href="الغرف والمرافق الداخليه.html">الغرف والمرافق</a><br>
+  <a href="صاله الحلاقه المنتجع.html">صالة الحلاقة</a><br>
+  <a href="الخدمات البطريه والتواصل.html">الخدمات البيطرية</a><br>
+  <a href="المراعي والانشطه التاريخيه.html">المراعي والأنشطة</a><br>
+  <a href="الحزم المقدمه.html">الحزم المقدمة</a><br>
+  <a href="الحزم المخصصه.html">الحزم المخصصة</a><br>
+  <a href="الاتصال والمساعدة.html">الاتصال والمساعدة</a><br>
+</nav>
+<div class="controls">
+    <button onclick="changeTextSize(2)">تكبير 200%</button>
+    <button onclick="changeTextSize(1.5)">تكبير 150%</button>
+    <button onclick="changeTextSize(1)">100%</button>
+    <button onclick="readText()">قراءة النص</button>
+    <button onclick="stopReading()">إيقاف القراءة</button>
+</div>
+
+
+<div class="content">
+  <h2 style="text-align:center;">الغرف والمرافق الداخلية</h2>
+  <p style="text-align:center;">
+    اختر الغرفة أو المرفق الذي يناسب كلبك في Loving Homes. كل مكان مصمم لتوفير الراحة والأمان والترفيه.
+  </p>
+
+  <div class="rooms">
+    <div class="room">
+      <img src="image/غرفه صغيرة.jpg" alt="الغرفة الصغيرة">
+      <h3>الغرفة الصغيرة</h3>
+      <p>مزودة بتدفئة لتبقي كلبك دافئًا في الأجواء الباردة.</p>
+    </div>
+
+    <div class="room">
+      <img src="image/غرفه كبيرة.jpg" alt="الغرفة المتوسطة">
+      <h3>الغرفة المتوسطة</h3>
+      <p>تبريد تحت الأرض للحفاظ على برودة الكلاب في الصيف.</p>
+    </div>
+
+    <div class="room">
+      <img src="image/غرفه كبيرة6677.jpeg" alt="الغرفة الكبيرة">
+      <h3>الغرفة الكبيرة</h3>
+      <p>مزودة بتلفزيون لمشاهدة برامج ترفيهية آمنة للكلاب.</p>
+    </div>
+
+    <div class="room">
+      <img src="image/مراعي للكلاب.jpeg" alt="مراقبة الحيوانات">
+      <h3>مراقبة الحيوانات الأليفة</h3>
+      <p>فريقنا يراقب كلابك باستمرار لضمان الأمان والراحة.</p>
+    </div>
+
+    <div class="room">
+      <img src="image/مشي في الغابات.webp" alt="التمشية بالغابات">
+      <h3>التمشية بالغابات</h3>
+      <p>مسارات آمنة للتمشية وسط الطبيعة لضمان نشاط وحيوية الكلاب.</p>
+    </div>
+
+    <div class="room">
+      <img src="image/منتجع كلب.jpeg" alt="مساحة العشب">
+      <h3>مساحة عشب خاصة</h3>
+      <p>منطقة لعب في العشب تمنح الكلاب حرية الحركة والاسترخاء.</p>
+    </div>
+
+    <div class="room">
+      <img src="image/مسار رشاقه.jpeg" alt="حظيرة لعب داخلية">
+      <h3>حظيرة لعب داخلية</h3>
+      <p>مساحة مغلقة وآمنة للعب الداخلي في جميع الأحوال الجوية.</p>
+    </div>
+  </div>
+</div>
+<script>
+function showAlert() {
+    alert('اهلا وسهلا بكم في موقع Loving Homes!');
+}
+
+/* ✅ التكبير لكل الصفحة */
+function changeTextSize(factor) {
+    document.body.style.fontSize = factor + "em";
+}
+
+/* (اختياري) تكبير عند الضغط */
+function toggleTextSize(element){
+    if(element.style.fontSize === "1.5em"){
+        element.style.fontSize = "1em";
+    } else {
+        element.style.fontSize = "1.5em";
+    }
+}
+
+let speech;
+
+/* ✅ قراءة كل الصفحة */
+function readText() {
+    let text = document.body.innerText; // بدل bioText
+    speech = new SpeechSynthesisUtterance(text);
+    speech.lang = "ar-SA";
+    window.speechSynthesis.speak(speech);
+}
+
+function stopReading() {
+    window.speechSynthesis.cancel();
+}
+</script>
+<footer>
+  &copy; 2026 Loving Homes - جميع الحقوق محفوظة
+  <section class="social">
+    تابعونا على:
+    <a href="https://www.instagram.com" target="_blank">إنستغرام</a> |
+    <a href="https://www.twitter.com" target="_blank">تويتر</a> |
+    <a href="https://www.facebook.com" target="_blank">فيسبوك</a>
+  </section>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>الحزم المخصصة</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <a href="index.html">
+    <img src="image/الشعار.png" alt="شعار المدونة">
+  </a>
+  <h1>Loving Homes</h1>
+</header>
+<nav>
+  <a href="index.html">الرئيسية</a><br>
+  <a href="الغرف والمرافق الداخليه.html">الغرف والمرافق</a><br>
+  <a href="صاله الحلاقه المنتجع.html">صالة الحلاقة</a><br>
+  <a href="الخدمات البطريه والتواصل .html">الخدمات البيطرية</a><br>
+  <a href="المراعي والانشطه التاريخيه.html">المراعي والأنشطة</a><br>
+  <a href="الحزم المقدمه .html">الحزم المقدمة</a><br>
+  <a href="الحزم المخصصه .html">الحزم المخصصة</a><br>
+  <a href="الاتصال والمساعدة.HTML">الاتصال والمساعدة</a><br>
+</nav>
+<div class="zoom">
+  <button onclick="changeTextSize(2)">تكبير 200%</button>
+  <button onclick="changeTextSize(1.5)">تكبير 150%</button>
+  <button onclick="changeTextSize(1)">100%</button>
+  <button onclick="readText()">قراءة النص</button>
+  <button onclick="stopReading()">إيقاف القراءة</button>
+</div>
+
+<div class="img-row">
+    <img src="image/حزم كلاسيكي.jpeg" alt="كلب 1" class="small-square-img">
+    <img src="image/حزمه كلاب ذات حتياجات خاصه.jpg" alt="كلب 2" class="small-square-img">
+</div>
+
+<div class="content">
+    <div>
+        <h2 class="big-on-click">الحزم المخصصة</h2>
+        <p id="bioText" class="big-on-click">
+            نقدم في Loving Homes حزم مخصصة حسب احتياجات كل كلب، حيث يمكن اختيار عدد مرات المشي، نوع الأنشطة اليومية، 
+            ومساحة اللعب المناسبة. نحن نهتم براحة الحيوان الأليف ونوفر بيئة آمنة ومليئة بالاهتمام، 
+            مع إمكانية إضافة خدمات مثل العناية، الترفيه، والمتابعة اليومية.
+        </p>
+    </div>
+
+    <div style="text-align:center; margin-top:20px;">
+        <button onclick="goToContact()" style="padding:10px 20px; font-size:16px; cursor:pointer;">
+           تواصل معنا
+        </button>
+    </div>
+</div>
+
+<footer>
+    &copy; 2026 Loving Homes - جميع الحقوق محفوظة
+    <section class="social">
+        تابعونا على:
+        <a href="https://www.instagram.com" target="_blank"> إنستغرام</a> |
+        <a href="https://www.twitter.com" target="_blank"> تويتر</a> |
+        <a href="https://www.facebook.com" target="_blank"> فيسبوك</a>
+    </section>
+</footer>
+<button onclick="playExternalAudio()" style="padding:10px 20px; cursor:pointer;">
+</button>
+<script>
+function goToContact() {
+    window.location.href = "الاتصال والمساعدة.html";
+}
+function showAlert() {
+    alert('اهلا وسهلا بكم في موقع Loving Homes!');
+}
+function changeTextSize(factor) {
+    document.body.style.fontSize = factor + "em";
+}
+let speech;
+function readText() {
+    let text = document.body.innerText;
+    speech = new SpeechSynthesisUtterance(text);
+    speech.lang = "ar-SA";
+    window.speechSynthesis.speak(speech);
+}
+function stopReading() {
+    window.speechSynthesis.cancel();
+}
+</script>
+
+</body>
+</html>

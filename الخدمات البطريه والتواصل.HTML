@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>الخدمات البيطرية - Loving Homes</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .controls {
+            text-align: center;
+            margin: 15px 0;
+        }
+        .controls button {
+            margin: 3px;
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+        .content {
+            width: 90%;
+            margin: auto;
+            text-align: justify;
+        }
+        .vet-img {
+            display: block;
+            margin: 20px auto;
+            width: 400px;
+            max-width: 100%;
+            border-radius: 10px;
+        }
+        .img-caption {
+            text-align: center;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+  <a href="index.html">
+    <img src="image/الشعار.png" alt="شعار المدونة">
+  </a>
+  <h1>Loving Homes</h1>
+</header>
+
+<nav>
+  <a href="index.html">الرئيسية</a><br>
+  <a href="الغرف والمرافق الداخليه.html">الغرف والمرافق</a><br>
+  <a href="صاله الحلاقه المنتجع.html">صالة الحلاقة</a><br>
+  <a href="الخدمات البطريه والتواصل.html">الخدمات البيطرية</a><br>
+  <a href="المراعي والانشطه التاريخيه.html">المراعي والأنشطة</a><br>
+  <a href="الحزم المقدمه.html">الحزم المقدمة</a><br>
+  <a href="الحزم المخصصه.html">الحزم المخصصة</a><br>
+  <a href="الاتصال والمساعدة.html">الاتصال والمساعدة</a><br>
+</nav>
+
+<div class="controls">
+    <button onclick="changeTextSize(2)">تكبير 200%</button>
+    <button onclick="changeTextSize(1.5)">تكبير 150%</button>
+    <button onclick="changeTextSize(1)">100%</button>
+    <button onclick="readText()">قراءة النص</button>
+    <button onclick="stopReading()">إيقاف القراءة</button>
+</div>
+
+<div class="content">
+    <h2 id="bioText">الخدمات البيطرية 24 ساعة</h2>
+    <p>
+        نقدم خدمات بيطرية متاحة على مدار 24 ساعة لضمان صحة وسلامة الحيوانات الأليفة. فريقنا المؤهل يعتني بالفحص الدوري، التطعيمات، الإسعافات الأولية، والمراقبة الصحية المستمرة لجميع الحيوانات. نسعى لتقديم رعاية سريعة وفعّالة، مع توفير بيئة آمنة ومريحة لكل حيوان.
+    </p>
+    
+    <img src="image/خدم بيطريه.jpeg" alt="خدمات بيطرية" class="vet-img">
+    <p class="img-caption">فريق بيطري محترف متاح على مدار الساعة لرعاية حيوانك الأليف</p>
+</div>
+
+<footer>
+  &copy; 2026 Loving Homes - جميع الحقوق محفوظة
+    <section class="social">
+        تابعونا على:
+        <a href="https://www.instagram.com" target="_blank">إنستغرام</a> |
+        <a href="https://www.twitter.com" target="_blank">تويتر</a> |
+        <a href="https://www.facebook.com" target="_blank">فيسبوك</a>
+    </section>
+</footer>
+
+<script>
+function showAlert() {
+    alert('اهلا وسهلا بكم في موقع Loving Homes!');
+}
+
+/* ✅ التكبير لكل الصفحة */
+function changeTextSize(factor) {
+    document.body.style.fontSize = factor + "em";
+}
+
+/* (اختياري) تكبير عند الضغط */
+function toggleTextSize(element){
+    if(element.style.fontSize === "1.5em"){
+        element.style.fontSize = "1em";
+    } else {
+        element.style.fontSize = "1.5em";
+    }
+}
+
+let speech;
+
+/* ✅ قراءة كل الصفحة */
+function readText() {
+    let text = document.body.innerText; // بدل bioText
+    speech = new SpeechSynthesisUtterance(text);
+    speech.lang = "ar-SA";
+    window.speechSynthesis.speak(speech);
+}
+
+function stopReading() {
+    window.speechSynthesis.cancel();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>صالة الحلاقة والمنتجع - Loving Homes</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .img-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .room {
+            text-align: center;
+            width: 250px;
+        }
+        .room img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        .room p {
+            margin-top: 5px;
+            font-weight: bold;
+        }
+        .controls {
+            text-align: center;
+            margin-top: 15px;
+        }
+        .controls button {
+            margin: 3px;
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="index.html">
+        <img src="image/الشعار.png" alt="شعار Loving Homes">
+    </a>
+    <h1>Loving Homes</h1>
+</header>
+
+<nav>
+  <a href="index.html">الرئيسية</a><br>
+  <a href="الغرف والمرافق الداخليه.html">الغرف والمرافق</a><br>
+  <a href="صاله الحلاقه المنتجع.html">صالة الحلاقة</a><br>
+  <a href="الخدمات البطريه والتواصل.html">الخدمات البيطرية</a><br>
+  <a href="المراعي والانشطه التاريخيه.html">المراعي والأنشطة</a><br>
+  <a href="الحزم المقدمه.html">الحزم المقدمة</a><br>
+  <a href="الحزم المخصصه.html">الحزم المخصصة</a><br>
+  <a href="الاتصال والمساعدة.html">الاتصال والمساعدة</a><br>
+</nav>
+
+<div class="controls">
+    <button onclick="changeTextSize(2)">تكبير 200%</button>
+    <button onclick="changeTextSize(1.5)">تكبير 150%</button>
+    <button onclick="changeTextSize(1)">100%</button>
+    <button onclick="readText()">قراءة النص</button>
+    <button onclick="stopReading()">إيقاف القراءة</button>
+</div>
+
+<div class="img-row">
+    <div class="room">
+        <img src="image/نظافه.avif" alt="تنظيف الشعر">
+        <p>خدمة تنظيف شعر الكلاب لضمان نظافة مثالية</p>
+    </div>
+    <div class="room">
+        <img src="image/حلاقه للكلب.jpeg" alt="تقليم الأظافر">
+        <p>تقليم أظافر الكلاب بطريقة آمنة واحترافية</p>
+    </div>
+    <div class="room">
+        <img src="image/حلاقه كلب كيوتتتتت.jpg"منتجع الاسترخاء">
+        <p>منتجع للاسترخاء بعد الحلاقة لجلسة مريحة للكلب</p>
+    </div>
+    <div class="room">
+        <img src="image/استرخاء.jpg" alt="العناية بالجلد">
+        <p>العناية بالجلد والفرو لمنع أي تهيجات وتحسين صحة الكلب</p>
+    </div>
+</div>
+
+<div class="content">
+    <h2>عن صالة الحلاقة والمنتجع</h2>
+    <p id="bioText">
+        نقدم أفضل خدمات الحلاقة والعناية بالكلاب مع منتجع مريح وآمن، مجهز لجلسات تنظيف الشعر، تقليم الأظافر، والعناية بالجلد والفرو. فريقنا يعتني براحة وسعادة كل كلب.
+    </p>
+</div>
+
+<footer>
+    &copy; 2026 Loving Homes - جميع الحقوق محفوظة
+    <section class="social">
+        تابعونا على:
+        <a href="https://www.instagram.com" target="_blank">إنستغرام</a> |
+        <a href="https://www.twitter.com" target="_blank">تويتر</a> |
+        <a href="https://www.facebook.com" target="_blank">فيسبوك</a>
+    </section>
+</footer>
+
+<script>
+function showAlert() {
+    alert('اهلا وسهلا بكم في موقع Loving Homes!');
+}
+
+/* ✅ التكبير لكل الصفحة */
+function changeTextSize(factor) {
+    document.body.style.fontSize = factor + "em";
+}
+
+/* (اختياري) تكبير عند الضغط */
+function toggleTextSize(element){
+    if(element.style.fontSize === "1.5em"){
+        element.style.fontSize = "1em";
+    } else {
+        element.style.fontSize = "1.5em";
+    }
+}
+
+let speech;
+
+/* ✅ قراءة كل الصفحة */
+function readText() {
+    let text = document.body.innerText; // بدل bioText
+    speech = new SpeechSynthesisUtterance(text);
+    speech.lang = "ar-SA";
+    window.speechSynthesis.speak(speech);
+}
+
+function stopReading() {
+    window.speechSynthesis.cancel();
+}
+</script>
+</body>
+</html>
